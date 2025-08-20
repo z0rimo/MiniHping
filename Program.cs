@@ -14,7 +14,7 @@ class Program
     /// <returns></returns>
     static async Task<int> Main(string[] args)
     {
-        Console.WriteLine("MiniHping - Educational Network Tool v1.0 by z0rimo");
+        Console.WriteLine("MiniHping - Educational Network Tool v0.1.0 by z0rimo");
         Console.WriteLine("==========================================");
 
         return await Parser.Default.ParseArguments<Options>(args)
