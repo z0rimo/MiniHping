@@ -28,7 +28,7 @@ public static class NetworkManager
                 return false;
             }
 
-            Console.WriteLine($"✅ Found {devices.Count} network devices");
+            Console.WriteLine($"Found {devices.Count} network devices");
             return true;
         }
         catch (Exception ex)
@@ -159,7 +159,7 @@ public static class NetworkManager
         }
         catch
         {
-            return IPAddress.Parse("127.0.0.1"); // 최후 대안
+            return IPAddress.Parse("127.0.0.1");
         }
     }
 }

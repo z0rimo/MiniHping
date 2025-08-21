@@ -45,7 +45,7 @@ public class PacketReceiver(Dictionary<int, DateTime> sentPackets, Lock lockObje
                             var responseTime = DateTime.Now - sentTime;
                             var flagsStr = BuildFlagsString(tcpPacket);
 
-                            Console.WriteLine($"📥 RECV {ipPacket.SourceAddress}:{tcpPacket.SourcePort}: " +
+                            Console.WriteLine($"RECV {ipPacket.SourceAddress}:{tcpPacket.SourcePort}: " +
                                             $"flags={flagsStr} seq={seq} time={responseTime.TotalMilliseconds:F1}ms");
 
                             sentPackets[seq] = DateTime.MinValue; // 응답받음 표시
@@ -88,7 +88,7 @@ public class PacketReceiver(Dictionary<int, DateTime> sentPackets, Lock lockObje
                         {
                             var responseTime = DateTime.Now - sentTime;
 
-                            Console.WriteLine($"📥 ICMP reply from {ipPacket.SourceAddress}: " +
+                            Console.WriteLine($"ICMP reply from {ipPacket.SourceAddress}: " +
                                             $"id={icmpPacket.Id} seq={seq} time={responseTime.TotalMilliseconds:F1}ms ttl={ipPacket.TimeToLive}");
 
                             sentPackets[seq] = DateTime.MinValue; // 응답받음 표시
@@ -98,7 +98,7 @@ public class PacketReceiver(Dictionary<int, DateTime> sentPackets, Lock lockObje
                 }
                 else if (icmpPacket.TypeCode == IcmpV4TypeCode.UnreachableDestinationHostUnknown)
                 {
-                    Console.WriteLine($"📥 ICMP Destination Unreachable from {ipPacket.SourceAddress}");
+                    Console.WriteLine($"ICMP Destination Unreachable from {ipPacket.SourceAddress}");
                 }
             }
         }

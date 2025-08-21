@@ -109,7 +109,7 @@ public class HpingService(LibPcapLiveDevice device)
             device.Filter = $"icmp and host {targetIP}";
             device.StartCapture();
 
-            Console.WriteLine("🚀 Starting ICMP packet transmission...");
+            Console.WriteLine("Starting ICMP packet transmission...");
             Console.WriteLine("Press Ctrl+C to stop\n");
 
             var startTime = DateTime.Now;
@@ -164,16 +164,16 @@ public class HpingService(LibPcapLiveDevice device)
     private static void PrintStatistics(IPAddress targetIP, int packetsSent, int packetsReceived, TimeSpan duration)
     {
         Console.WriteLine();
-        Console.WriteLine($"📊 --- {targetIP} hping statistics ---");
-        Console.WriteLine($"📤 {packetsSent} packets transmitted");
-        Console.WriteLine($"📥 {packetsReceived} packets received");
+        Console.WriteLine($"--- {targetIP} hping statistics ---");
+        Console.WriteLine($"{packetsSent} packets transmitted");
+        Console.WriteLine($"{packetsReceived} packets received");
 
         if (packetsSent > 0)
         {
             var lossRate = ((double)(packetsSent - packetsReceived) / packetsSent) * 100;
-            Console.WriteLine($"📉 {lossRate:F1}% packet loss");
+            Console.WriteLine($"{lossRate:F1}% packet loss");
         }
 
-        Console.WriteLine($"⏱️  Total time: {duration.TotalSeconds:F1}s");
+        Console.WriteLine($"Total time: {duration.TotalSeconds:F1}s");
     }
 }

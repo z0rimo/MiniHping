@@ -77,7 +77,7 @@ public class PacketSender(LibPcapLiveDevice device, Dictionary<int, DateTime> se
             device.SendPacket(ipPacket.Bytes);
 
             var flags = synFlag ? "S" : "";
-            Console.WriteLine($"📤 HPING {targetIP}:{targetPort}: flags={flags} seq={sequenceNumber} ttl=64");
+            Console.WriteLine($"HPING {targetIP}:{targetPort}: flags={flags} seq={sequenceNumber} ttl=64");
 
             sequenceNumber++;
         }
@@ -133,7 +133,7 @@ public class PacketSender(LibPcapLiveDevice device, Dictionary<int, DateTime> se
             // 패킷 전송
             device.SendPacket(ipPacket.Bytes);
 
-            Console.WriteLine($"📤 ICMP {targetIP}: id={sequenceNumber} seq={sequenceNumber} ttl=64");
+            Console.WriteLine($"ICMP {targetIP}: id={sequenceNumber} seq={sequenceNumber} ttl=64");
 
             sequenceNumber++;
         }

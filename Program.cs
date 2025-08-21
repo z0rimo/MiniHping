@@ -14,7 +14,7 @@ class Program
     /// <returns></returns>
     static async Task<int> Main(string[] args)
     {
-        Console.WriteLine("MiniHping - Educational Network Tool v0.1.0 by z0rimo");
+        Console.WriteLine("MiniHping v0.1.0 - by z0rimo");
         Console.WriteLine("==========================================");
 
         return await Parser.Default.ParseArguments<Options>(args)
@@ -54,12 +54,12 @@ class Program
             }
 
             // 4. 정보 출력
-            Console.WriteLine($"🎯 Target: {opts.Target} ({targetIP})");
-            Console.WriteLine($"🔧 Mode: {opts.Mode.ToUpper()}");
+            Console.WriteLine($"Target: {opts.Target} ({targetIP})");
+            Console.WriteLine($"Mode: {opts.Mode.ToUpper()}");
             if (opts.Mode.Equals("tcp", StringComparison.OrdinalIgnoreCase))
-                Console.WriteLine($"🔌 Port: {opts.Port}");
-            Console.WriteLine($"🌐 Interface: {device.Name}");
-            Console.WriteLine($"📊 Packets: {(opts.Count == -1 ? "unlimited" : opts.Count.ToString())}");
+                Console.WriteLine($"Port: {opts.Port}");
+            Console.WriteLine($"Interface: {device.Name}");
+            Console.WriteLine($"Packets: {(opts.Count == -1 ? "unlimited" : opts.Count.ToString())}");
             Console.WriteLine();
 
             // 5. 서비스 시작
